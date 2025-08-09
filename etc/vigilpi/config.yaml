@@ -1,0 +1,22 @@
+# /etc/vigilpi/config.yaml
+server:
+  host: 0.0.0.0
+  port: 8000
+  use_https: false
+  https_cert: /etc/ssl/vigilpi/fullchain.pem
+  https_key: /etc/ssl/vigilpi/privkey.pem
+
+storage:
+  base_path: /var/lib/vigilpi/storage
+  max_size_gb: 10
+  retention_days: 30
+
+rclone:
+  remote_name: vigila_remote
+
+detection:
+  min_area: 5000
+  sensitivity: medium
+
+users:
+  admin: adminpassword

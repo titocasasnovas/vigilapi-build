@@ -1,0 +1,13 @@
+[Unit]
+Description=VigilaPi UI (Qt/QML Wayland)
+After=graphical.target
+
+[Service]
+User=vigil
+Group=vigil
+Environment=DISPLAY=:0
+ExecStart=/opt/vigilpi/ui/run-ui.sh
+Restart=on-failure
+
+[Install]
+WantedBy=graphical.target

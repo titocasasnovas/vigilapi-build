@@ -1,0 +1,15 @@
+[Unit]
+Description=VigilaPi API (FastAPI uvicorn)
+After=network.target
+
+[Service]
+User=vigil
+Group=vigil
+WorkingDirectory=/opt/vigilpi/backend
+ExecStart=/opt/vigilpi/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

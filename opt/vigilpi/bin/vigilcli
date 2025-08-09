@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+# opt/vigilpi/bin/vigilcli
+import sys, requests, json
+API="http://localhost:8000"
+if len(sys.argv)<2:
+    print("Usage: vigilcli cameras|health")
+    sys.exit(1)
+cmd = sys.argv[1]
+if cmd=="health":
+    r = requests.get(API+"/api/health")
+    print(r.text)
+elif cmd=="cameras":
+    r = requests.get(API+"/api/cameras")
+    print(json.dumps(r.json(), indent=2))
+else:
+    print("unknown")
